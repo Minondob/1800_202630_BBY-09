@@ -29,7 +29,6 @@ const CATEGORY = {
 const DEFAULT_RATE = 25;
 const DEFAULT_DISTANCE_KM = 5;
 
-// ---- Filters come from the URL (search.html?subject=Math&max=50) ----
 const params = new URLSearchParams(location.search);
 const subjects = params.get("subject")?.split(",") ?? [];
 const ages = params.get("age")?.split(",") ?? [];
