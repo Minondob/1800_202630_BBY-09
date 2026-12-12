@@ -1,111 +1,94 @@
-# Elmo Hikes
+# Tutor Match
 
+BCIT COMP 1800 project, Team BBY-09 (202630).
 
-## Overview
-Elmo Hikes is a client-side JavaScript web application that helps users discover and explore hiking trails. The app displays a curated list of hike trails, each with details such as name, location, difficulty, and an image. Users can browse the list and mark their favorite trails for easy access later.
-
-Developed for the COMP 1800 course, this project applies User-Centred Design practices and agile project management, and demonstrates integration with Firebase backend services for storing user favorites.
-
----
-
+Tutor Match is a web app that matches students with tutors for their specific goals. Students search and filter tutors, view a tutor's profile, and send a booking request. Tutors set up a profile with their subject, hourly rate and age groups, and review incoming requests in their inbox.
 
 ## Features
 
-- Browse a list of curated hiking trails with images and details
-- Mark and unmark trails as favorites
-- View a personalized list of favorite hikes
-- Responsive design for desktop and mobile
+- Sign up as a **student** or a **tutor**, log in and log out with Firebase Authentication
+- Profile setup: avatar upload (resized in the browser), display name choice, bio
+- Tutor profile fields: subject, hourly rate, age groups
+- Search tutors by name or subject, with live results as you type
+- Filter by subject group, age group, maximum price and distance
+- Tutor profile page with rating, subject, rate and age groups
+- Booking request form and a list of the student's past requests
+- Tutor inbox with Accept and Decline
+- Delete account (asks for your password, then removes your profile and booking requests)
+- Bottom navigation bar shared across pages
 
----
+## Technologies
 
+- HTML, CSS, JavaScript (ES modules)
+- [Bootstrap 5](https://getbootstrap.com/) and Bootstrap Icons
+- [Vite](https://vitejs.dev/) for the dev server
+- [Firebase](https://firebase.google.com/) Authentication and Cloud Firestore
 
-## Technologies Used
+## Getting started
 
-- **Frontend**: HTML, CSS, JavaScript
-- **Build Tool**: [Vite](https://vitejs.dev/)
-- **Backend**: Firebase for hosting
-- **Database**: Firestore
+1. Clone the repository and open the folder.
+2. Install dependencies: `npm install`
+3. Start the dev server: `npm run dev`
+4. Open the address the terminal prints, usually `http://localhost:5173/`.
 
----
+### Firebase setup
 
+The app uses the team Firebase project configured in `js/firebaseConfig.js`. To use your own project, replace the config values and in the Firebase console:
 
-## Usage
+- Authentication, Sign-in method: enable **Email/Password**
+- Build, Firestore Database: create a database (test mode is fine while developing; it expires after 30 days)
 
-To run the application locally:
+The Firebase web config is meant to be public. Access is protected by the Firestore security rules, not by hiding the keys.
 
-1.  **Clone** the repository.
-2.  **Install dependencies** by running `npm install` in the project root directory.
-3.  **Start the development server** by running the command: `npm run dev`.
-4.  Open your browser and visit the local address shown in your terminal (usually `http://localhost:5173` or similar).
+### Sample data
 
-Once the application is running:
+To load 10 sample tutors into the `users` collection, open `search.html?seed=1` once.
 
-1.  Browse the list of hiking trails displayed on the main page.
-2.  Click the heart icon (or similar) to mark a trail as a favorite.
-3.  View your favorite hikes in the favorites section.
+## Pages
 
----
+| Page | Purpose |
+|---|---|
+| `index.html` | Landing page |
+| `main.html` | Choose Student or Tutor before signing up |
+| `signup.html` | Create an account |
+| `login.html` | Log in and log out |
+| `profile.html` | Set up or edit your profile |
+| `myprofile.html` | View your own profile, log out, delete account |
+| `search.html` | Search tutors |
+| `filter.html` | Choose filters for the search |
+| `viewprofile.html` | A tutor's profile (`?id=<tutor id>`) |
+| `booking.html` | Send a booking request and see past requests |
+| `inbox.html` | Tutor inbox for booking requests |
+| `connection.html` | Choose how to connect after a request is accepted |
 
+## Data (Firestore)
 
-## Project Structure
+- `users/{uid}`: `firstName`, `lastName`, `email`, `role` (`student` or `tutor`), `username`, `bio`, `avatar`, `profileComplete`. Tutors also have `subject`, `hourlyRate`, `ageGroups`.
+- `bookingRequests/{id}`: the form details, the student's `uid` and `email`, and a `status` (pending, accepted or declined).
+
+## Project structure
 
 ```
-elmo-hikes/
-├── src/
-│   ├── main.js
-├── styles/
-│   └── style.css
-├── public/
-├── images/
-├── index.html
-├── package.json
-├── README.md
+.
+├── index.html, main.html, signup.html, login.html, profile.html, myprofile.html
+├── search.html, filter.html, viewprofile.html, booking.html, inbox.html, connection.html
+├── css/            style.css, tutors.css
+└── js/             firebaseConfig.js, navbar.js, subjects.js, and one script per page
 ```
 
----
+## Known limitations
 
+- Messaging is not built yet (the Messages icon in the navbar is disabled)
+- Ratings are display-only; there is no way to leave a rating yet
+- Firestore is in test mode and needs proper security rules before real use
 
-## Contributors
-HEAD
-HEAD
-- **Pratham** - BCIT CST Student with a passion for outdoor adventures and user-friendly applications. Fun fact: Loves solving Rubik's Cubes in under a minute.
-- **Bertha and Jonathan** - BCIT CST Student, Frontend enthusiast with a knack for creative design. Fun fact: Has a collection of over 50 houseplants.
+## Team
 
+- Jonathan: sign-up, profile setup, tutor profile page, navbar, delete account
+- Pratham Lamba: booking request form, past requests, inbox
+- Bertha Minondo: search and filter pages, shared tutor data
 
-- Jonathan Volsky - BCIT CST Student with a passion for programming, rock climbing and gaming / game development. Fun fact: I swim competitively on a national level.
-- Bertha Minondo - BCIT CST Student, Frontend enthusiast with a knack for creative design. Fun fact: Has a collection of over 50 houseplants.
-develop
-- **Bertha Minondo** - BCIT CST Student, I love spending time with my cat and gspending time outdoors hinking and on my motorcycle
+## Links
 
-develop
-
----
-
-
-## Acknowledgments
-
-- Trail data and images are for demonstration purposes only.
-- Code snippets were adapted from resources such as [Stack Overflow](https://stackoverflow.com/) and [MDN Web Docs](https://developer.mozilla.org/).
-- Icons sourced from [FontAwesome](https://fontawesome.com/) and images from [Unsplash](https://unsplash.com/).
-
----
-
-
-## Limitations and Future Work
-### Limitations
-
-- Limited trail details (e.g., no live trail conditions).
-- Accessibility features can be further improved.
-
-### Future Work
-
-- Implement map view and trailhead directions.
-- Add filtering and sorting options (e.g., by difficulty, distance).
-- Create a dark mode for better usability in low-light conditions.
-
----
-
-
-## License
-
-This project is licensed under the MIT License. See the LICENSE file for details.
+- [Trello board](https://trello.com/b/2nlmIdwu/comp1800bby-9projectboard)
+- [GitHub repository](https://github.com/Minondob/1800_202630_BBY-09)
